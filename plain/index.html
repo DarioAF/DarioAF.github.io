@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jotun — Software studio, Oslo</title>
+<meta name="description" content="Jotun designs, builds and runs the software companies lean their full weight on — and keeps it standing for years.">
+<meta name="theme-color" content="#0b1230">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jotun — Big systems, built to stand.">
+<meta property="og:description" content="A software studio in Oslo. We design, build and run the software companies lean their full weight on.">
+<meta property="og:image" content="https://darioaf.github.io/og.jpg">
+<meta property="og:url" content="https://darioaf.github.io/plain/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#131a26;
+  --ink-2:#465061;
+  --ink-3:#8a92a0;
+  --mist:#eceff2;
+  --paper:#f7f8f9;
+  --line:rgba(19,26,38,.12);
+  --sun:#ee8a55;
+  --night:#0d1124;
+  --sans:"Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --gutter:clamp(16px, 4vw, 56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--mist);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--gutter)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+
+/* ───────── HERO ───────── */
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;color:#fff;isolation:isolate}
+.layer{position:absolute;inset:0;will-change:transform}
+.sky{background:linear-gradient(180deg,#0b1230 0%,#1d2552 22%,#3e3f74 40%,#7b6390 56%,#c9858a 68%,#f0b293 78%,#f7d3b3 88%)}
+.stars{position:absolute;left:0;top:0;width:1px;height:1px;border-radius:50%;opacity:.9;animation:twinkle 6s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.95}to{opacity:.55}}
+.sun{background:radial-gradient(60vmax 34vmax at 68% 70%,rgba(255,214,170,.85),rgba(255,170,130,.35) 30%,rgba(255,150,130,0) 62%);animation:rise 14s cubic-bezier(.2,.6,.2,1) both}
+@keyframes rise{from{translate:0 6%;opacity:.6}to{translate:0 0;opacity:1}}
+.ridge{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.giant{display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
+.giant span{
+  font-weight:900;font-size:min(25.5vw,44svh);line-height:1;letter-spacing:-.055em;
+  margin-bottom:calc(25svh - .2em);padding-right:.05em;
+  background:linear-gradient(180deg,#fff3e8 0%,#ffdcc4 45%,#e9a495 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 60px rgba(255,200,170,.25));
+  animation:emerge 2.4s cubic-bezier(.16,1,.3,1) .15s both;
+}
+@keyframes emerge{from{transform:translateY(18%);opacity:0}to{transform:none;opacity:1}}
+.fog{background:radial-gradient(40% 60% at 20% 50%,rgba(255,228,214,.55),transparent 70%),radial-gradient(35% 50% at 70% 55%,rgba(255,228,214,.45),transparent 70%);width:200%;filter:blur(18px);animation:drift 70s linear infinite}
+.fog.f1{top:60%;height:16%;opacity:.7}
+.fog.f2{top:72%;height:16%;opacity:.8;animation-duration:95s;animation-direction:reverse}
+@keyframes drift{to{transform:translateX(-50%)}}
+.floor{background:linear-gradient(180deg,rgba(236,239,242,0) 74%,rgba(236,239,242,.75) 90%,var(--mist) 100%)}
+
+.nav{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px var(--gutter);max-width:1320px;margin:0 auto}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.brand svg{width:22px;height:22px}
+.nav ul{display:flex;gap:34px;list-style:none;font-size:14px;color:rgba(255,255,255,.72)}
+.nav ul a:hover{color:#fff}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;transition:transform .25s,background .25s,color .25s}
+.pill.light{background:#fff;color:var(--ink)}
+.pill.light:hover{background:#ffe2cf}
+.pill.ghost{border:1px solid rgba(255,255,255,.35);color:#fff}
+.pill.ghost:hover{background:rgba(255,255,255,.1)}
+.pill .arr{transition:transform .25s}
+.pill:hover .arr{transform:translateX(3px)}
+
+.hero-copy{position:absolute;z-index:15;left:0;right:0;top:clamp(92px,13svh,150px);display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;padding:0 var(--gutter);max-width:1320px;margin:0 auto}
+.hero-copy .eyebrow{color:rgba(255,255,255,.6);margin-bottom:18px}
+.hero-copy h1{font-size:clamp(40px,5.2vw,76px);line-height:.98;letter-spacing:-.035em;font-weight:600}
+.hero-copy h1 em{font-style:italic;font-weight:400;color:#ffd9c2}
+.hero-copy .lede{font-size:clamp(16px,1.25vw,19px);line-height:1.55;color:rgba(255,255,255,.74);max-width:440px;margin-bottom:24px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.fade-in{animation:fadeUp 1.2s cubic-bezier(.16,1,.3,1) both}
+.d1{animation-delay:.5s}.d2{animation-delay:.7s}.d3{animation-delay:.9s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ───────── ALTIMETER ───────── */
+.alt{position:fixed;z-index:50;left:20px;bottom:20px;display:flex;align-items:flex-end;gap:14px;padding:14px 18px 14px 16px;border-radius:16px;background:rgba(247,248,249,.72);border:1px solid var(--line);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink);opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s,color .6s,background .6s,border-color .6s}
+.alt.on{opacity:1;transform:none}
+.alt.dark{color:#fff;background:rgba(13,17,36,.55);border-color:rgba(255,255,255,.14)}
+.alt .gauge{position:relative;width:1px;height:64px;background:currentColor;opacity:.35}
+.alt .tick{position:absolute;left:-3px;width:7px;height:1px;background:currentColor}
+.alt .mark{position:absolute;left:-4px;width:9px;height:9px;border-radius:50%;background:var(--sun);bottom:0;transform:translateY(50%);box-shadow:0 0 0 4px rgba(238,138,85,.18)}
+.alt .val{font-size:22px;letter-spacing:-.02em;font-family:var(--sans);font-weight:600;font-variant-numeric:tabular-nums;line-height:1;min-width:4.6em;white-space:nowrap}
+.alt .lbl{opacity:.55;text-transform:uppercase;margin-bottom:6px}
+
+/* ───────── CONTENT ───────── */
+.topo-bg{position:relative;background-color:var(--mist);background-size:1100px 1100px}
+.topo-bg::before,.topo-bg::after{content:"";position:absolute;left:0;right:0;height:180px;pointer-events:none}
+.topo-bg::before{top:0;background:linear-gradient(var(--mist),rgba(236,239,242,0))}
+.topo-bg::after{bottom:0;background:linear-gradient(rgba(236,239,242,0),var(--mist))}
+.topo-bg>section{z-index:1}
+section{position:relative}
+.intro{padding:clamp(90px,12vw,170px) 0 clamp(70px,9vw,130px)}
+.intro .grid{display:grid;grid-template-columns:minmax(160px,1fr) 3fr;gap:40px}
+.statement{font-size:clamp(26px,3.3vw,46px);line-height:1.16;letter-spacing:-.025em;font-weight:500;max-width:30ch}
+.statement span{color:var(--ink-3)}
+
+.sec-head{display:grid;grid-template-columns:minmax(160px,1fr) 3fr;gap:40px;align-items:baseline;margin-bottom:clamp(36px,5vw,64px)}
+.sec-head h2{font-size:clamp(32px,4.4vw,64px);line-height:1;letter-spacing:-.035em;font-weight:600}
+.sec-head h2 em{font-style:italic;font-weight:400;color:var(--ink-3)}
+
+.caps{padding:clamp(30px,4vw,60px) 0 clamp(60px,7vw,100px)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:rgba(247,248,249,.82);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s}
+.card.reveal{transition:opacity 1s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1),box-shadow .5s}
+.card.reveal.in:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(19,26,38,.35)}
+.card canvas{display:block;width:100%;height:150px;border-bottom:1px solid var(--line);background:#f2f4f6}
+.card .body{padding:22px 22px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .peak{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);display:flex;justify-content:space-between}
+.card h3{font-size:22px;letter-spacing:-.02em;font-weight:600;line-height:1.15;margin-top:6px}
+.card p{font-size:15px;line-height:1.55;color:var(--ink-2)}
+
+.route{padding:clamp(60px,7vw,100px) 0;background:linear-gradient(180deg,transparent,rgba(255,255,255,.55) 30%,rgba(255,255,255,.55) 70%,transparent)}
+.profile{width:100%;height:auto;display:block;overflow:visible}
+.profile .area{fill:url(#areaGrad)}
+.profile .ridge-line{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round}
+.profile .trail{fill:none;stroke:var(--sun);stroke-width:2.4;stroke-dasharray:2 7;stroke-linecap:round}
+.profile .drop{stroke:var(--ink);stroke-opacity:.18;stroke-dasharray:2 4}
+.profile .camp{fill:var(--paper);stroke:var(--ink);stroke-width:1.6}
+.profile .camp.summit{fill:var(--sun);stroke:var(--sun)}
+.profile text{font-family:var(--mono);font-size:13px;fill:var(--ink-3);letter-spacing:.06em}
+.profile text.n{font-family:var(--sans);font-size:15px;font-weight:600;fill:var(--ink);letter-spacing:0}
+.profile .grid-y line{stroke:var(--ink);stroke-opacity:.07}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:28px}
+.step{border-top:1px solid var(--line);padding-top:18px}
+.step .num{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--sun)}
+.step h3{font-size:22px;letter-spacing:-.02em;font-weight:600;margin:8px 0 8px}
+.step p{font-size:15px;line-height:1.55;color:var(--ink-2)}
+
+.figures{padding:clamp(50px,6vw,90px) 0 clamp(60px,8vw,110px)}
+.figs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fig{padding:36px 28px 32px;border-left:1px solid var(--line)}
+.fig:first-child{border-left:0;padding-left:0}
+.fig .v{font-size:clamp(44px,5.6vw,84px);font-weight:500;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.fig .v small{font-size:.45em;letter-spacing:-.02em;color:var(--ink-3);margin-left:2px}
+.fig .k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-top:14px}
+
+/* ───────── SUMMIT / CONTACT ───────── */
+.summit{position:relative;color:#fff;overflow:hidden;background:var(--night)}
+.dusk{position:relative;height:clamp(360px,46vw,660px);background:linear-gradient(180deg,var(--mist) 0%,#f3dcc8 18%,#efb592 36%,#d98584 52%,#9a6688 68%,#5a4877 84%)}
+.dusk::before{content:"";position:absolute;inset:0;background:radial-gradient(70vw 30vw at 62% 88%,rgba(255,206,160,.95),rgba(255,160,120,.4) 40%,transparent 70%)}
+.summit .ridge-s{position:absolute;left:0;bottom:-1px;width:100%;height:78%;pointer-events:none}
+.summit .stars2{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 30%,rgba(255,255,255,.5),transparent),radial-gradient(1px 1px at 82% 18%,rgba(255,255,255,.4),transparent),radial-gradient(1px 1px at 64% 56%,rgba(255,255,255,.35),transparent),radial-gradient(1px 1px at 33% 70%,rgba(255,255,255,.3),transparent),radial-gradient(1.5px 1.5px at 90% 62%,rgba(255,255,255,.5),transparent)}
+.summit .inner{position:relative;z-index:2;padding-top:clamp(20px,3vw,40px);padding-bottom:0}
+.summit .eyebrow{color:rgba(255,255,255,.55)}
+.summit h2{font-size:clamp(44px,8.4vw,132px);line-height:.92;letter-spacing:-.05em;font-weight:600;margin:22px 0 40px;max-width:11ch}
+.summit h2 em{font-style:italic;font-weight:400;color:#ffcfb5}
+.mail{display:inline-flex;align-items:center;gap:18px;font-size:clamp(22px,3vw,40px);font-weight:500;letter-spacing:-.02em;padding-bottom:8px;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat,linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)) 0 100%/100% 1px no-repeat;transition:background-size .5s cubic-bezier(.16,1,.3,1)}
+.mail:hover{background-size:100% 1px,100% 1px}
+.summit .meta{margin-top:26px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:rgba(255,255,255,.55);display:flex;gap:28px;flex-wrap:wrap}
+footer{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.12);margin-top:clamp(90px,12vw,160px);padding:26px 0 34px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:rgba(255,255,255,.45);text-transform:uppercase}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:1080px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr 1fr;row-gap:30px}
+  .profile .lbl{display:none}
+}
+@media (max-width:760px){
+  .nav ul{display:none}
+  .hero-copy{grid-template-columns:1fr;gap:20px}
+  .hero-copy .lede{max-width:none}
+  .giant span{font-size:min(27vw,46svh);margin-bottom:calc(31svh - .2em)}
+  .intro .grid,.sec-head{grid-template-columns:1fr;gap:16px}
+  .cards{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .figs{grid-template-columns:1fr 1fr}
+  .fig{padding:26px 0 24px 18px}
+  .fig:nth-child(odd){border-left:0;padding-left:0}
+  .fig:nth-child(n+3){border-top:1px solid var(--line)}
+  .alt{left:auto;right:12px;top:12px;bottom:auto;padding:8px 12px;gap:8px;border-radius:999px;align-items:center}
+  .alt .gauge,.alt .lbl{display:none}
+  .alt .val{font-size:14px;min-width:0}
+  .alt .val::before{content:"▲ ";font-size:9px;color:var(--sun);vertical-align:2px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="layer sky" data-depth=".62"></div>
+  <div class="layer" data-depth=".62"><div class="stars" id="stars"></div></div>
+  <div class="layer sun" data-depth=".55"></div>
+  <svg class="layer ridge" data-ridge="0" data-depth=".5" aria-hidden="true"></svg>
+  <svg class="layer ridge" data-ridge="1" data-depth=".42" aria-hidden="true"></svg>
+  <div class="layer giant" data-depth=".36" aria-hidden="true"><span>JOTUN</span></div>
+  <svg class="layer ridge" data-ridge="2" data-depth=".29" aria-hidden="true"></svg>
+  <div class="layer fog f1" aria-hidden="true"></div>
+  <svg class="layer ridge" data-ridge="3" data-depth=".2" aria-hidden="true"></svg>
+  <div class="layer fog f2" aria-hidden="true"></div>
+  <svg class="layer ridge" data-ridge="4" data-depth=".1" aria-hidden="true"></svg>
+  <div class="layer floor" aria-hidden="true"></div>
+
+  <nav class="nav">
+    <a class="brand" href="#top" aria-label="Jotun home">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 20 9 7l4 6 3-4 6 11H2Z" fill="currentColor"/></svg>
+      Jotun
+    </a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#route">Route</a></li>
+      <li><a href="#summit">Contact</a></li>
+    </ul>
+    <a class="pill light" href="#summit">Start a project <span class="arr">→</span></a>
+  </nav>
+
+  <div class="hero-copy">
+    <div>
+      <p class="eyebrow fade-in d1">Software studio · Oslo · 59.91° N</p>
+      <h1 class="fade-in d2">Big systems,<br><em>built to stand.</em></h1>
+    </div>
+    <div class="fade-in d3">
+      <p class="lede">Jotun designs, builds and runs the software companies lean their full weight on — and keeps it standing for years.</p>
+      <div class="cta-row">
+        <a class="pill light" href="#summit">Start a project <span class="arr">→</span></a>
+        <a class="pill ghost" href="#route">See the route</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="topo-bg" id="topo">
+  <section class="intro">
+    <div class="wrap grid reveal">
+      <p class="eyebrow">01 — The studio</p>
+      <p class="statement">We're two engineers who think the best software is the kind nobody has to think about. <span>Steady under load. Legible to the next team. Built on bedrock.</span></p>
+    </div>
+  </section>
+
+  <section class="caps" id="work">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">02 — What we build</p>
+        <h2>One rope team, <em>four disciplines.</em></h2>
+      </div>
+      <div class="cards">
+        <article class="card reveal" data-seed="11">
+          <canvas aria-hidden="true"></canvas>
+          <div class="body">
+            <div class="peak"><span>Galdhøpiggen</span><span>2 469 m</span></div>
+            <h3>Product engineering</h3>
+            <p>Web, mobile and API products, from first sketch to production. One team owns it end to end — no hand-offs.</p>
+          </div>
+        </article>
+        <article class="card reveal" data-seed="23">
+          <canvas aria-hidden="true"></canvas>
+          <div class="body">
+            <div class="peak"><span>Glittertind</span><span>2 465 m</span></div>
+            <h3>Platform &amp; cloud</h3>
+            <p>Infrastructure on Kubernetes, serverless and the edge. Instrumented, load-tested and quietly reliable.</p>
+          </div>
+        </article>
+        <article class="card reveal" data-seed="37">
+          <canvas aria-hidden="true"></canvas>
+          <div class="body">
+            <div class="peak"><span>Store Skagastølstind</span><span>2 405 m</span></div>
+            <h3>Design systems</h3>
+            <p>Tokens, components and documentation that keep every surface consistent as you grow.</p>
+          </div>
+        </article>
+        <article class="card reveal" data-seed="52">
+          <canvas aria-hidden="true"></canvas>
+          <div class="body">
+            <div class="peak"><span>Store Styggedalstind</span><span>2 387 m</span></div>
+            <h3>AI systems</h3>
+            <p>Search, copilots and agents, evaluated on your real data before they ever meet your users.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="route" id="route">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">03 — The route</p>
+        <h2>Five camps, from first call <em>to a calm on-call.</em></h2>
+      </div>
+      <svg class="profile reveal" id="profile" viewBox="0 0 1200 380" role="img" aria-label="Elevation profile of our process: five camps rising from Discover to Scale"></svg>
+      <div class="steps">
+        <div class="step reveal"><p class="num">CAMP I · 1 100 M</p><h3>Discover</h3><p>Two weeks inside your problem. We leave with a scope, a plan and a number.</p></div>
+        <div class="step reveal"><p class="num">CAMP II · 1 520 M</p><h3>Design</h3><p>Clickable prototypes on real content. Decisions made with evidence, not slides.</p></div>
+        <div class="step reveal"><p class="num">CAMP III · 1 880 M</p><h3>Build</h3><p>Short cycles with a working demo every Friday. Tested, reviewed, trunk-based.</p></div>
+        <div class="step reveal"><p class="num">CAMP IV · 2 210 M</p><h3>Ship</h3><p>Launch is rehearsed until it's uneventful. Then it's just another Tuesday.</p></div>
+        <div class="step reveal"><p class="num">SUMMIT · 2 469 M</p><h3>Scale</h3><p>Load tests, cost tuning, runbooks and a calm on-call. We stay until it's boring.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="figures">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">04 — How we climb</p>
+        <h2>A small team <em>on a short rope.</em></h2>
+      </div>
+      <div class="figs reveal">
+        <div class="fig"><div class="v">2</div><p class="k">Engineers on the rope</p></div>
+        <div class="fig"><div class="v">2<small>wk</small></div><p class="k">Inside your problem first</p></div>
+        <div class="fig"><div class="v">1<small>/wk</small></div><p class="k">Working demo, every Friday</p></div>
+        <div class="fig"><div class="v">0</div><p class="k">Hand-offs</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="summit" id="summit">
+  <div class="dusk"><svg class="ridge-s" id="summitRidge" aria-hidden="true"></svg></div>
+  <div class="stars2" aria-hidden="true"></div>
+  <div class="wrap inner">
+    <p class="eyebrow reveal">Summit · 2 469 m · 61.64° N 8.31° E</p>
+    <h2 class="reveal">Let's build something <em>that lasts.</em></h2>
+    <a class="mail reveal" href="mailto:hello@jotun.dev">hello@jotun.dev <span aria-hidden="true">↗</span></a>
+    <div class="meta reveal"><span>Replies within 48 hours</span><span>Scope · fixed price · ship date</span><span>Oslo, Norway</span></div>
+    <footer>
+      <span>Jotun — software studio</span>
+      <span>Oslo · 59.91° N</span>
+      <span>© 2026</span>
+    </footer>
+  </div>
+</section>
+
+<div class="alt" id="alt" aria-hidden="true">
+  <div class="gauge" id="gauge"><span class="mark" id="mark"></span></div>
+  <div><p class="lbl">Altitude</p><p class="val" id="altVal">0 m</p></div>
+</div>
+
+<script>
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NNBSP = '\u2009';
+  const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, NNBSP);
+
+  // ── seeded RNG
+  const rng = seed => () => {
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+
+  // ── 1D midpoint displacement, normalised to [-1, 1]
+  function ridgeLine(levels, rough, r, peaks = []) {
+    const N = (1 << levels) + 1, a = new Float32Array(N);
+    a[0] = r() * 2 - 1; a[N - 1] = r() * 2 - 1;
+    let step = N - 1, amp = 1;
+    while (step > 1) {
+      const h = step >> 1;
+      for (let i = h; i < N; i += step) a[i] = (a[i - h] + a[i + h]) / 2 + (r() * 2 - 1) * amp;
+      step = h; amp *= rough;
+    }
+    for (let i = 0; i < N; i++) {
+      const t = i / (N - 1);
+      for (const p of peaks) a[i] += p.h * Math.exp(-Math.pow(Math.abs((t - p.x) / p.w), 1.25)) * (1 + .18 * a[i]);
+    }
+    let lo = Infinity, hi = -Infinity;
+    for (const v of a) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+    for (let i = 0; i < N; i++) a[i] = ((a[i] - lo) / (hi - lo)) * 2 - 1;
+    return a;
+  }
+
+  // ── HERO RIDGES
+  const RIDGES = [
+    { seed: 7,  mean: .60, amp: .11, rough: .52, top: '#a493b4', bot: '#e6b4a6', peaks: [{x:.78,w:.06,h:1.6},{x:.18,w:.1,h:.7}] },
+    { seed: 19, mean: .66, amp: .10, rough: .55, top: '#86759f', bot: '#d9a4a0', peaks: [{x:.3,w:.08,h:1.1}] },
+    { seed: 31, mean: .755, amp: .085, rough: .57, top: '#4c4572', bot: '#a77f93', peaks: [{x:.62,w:.05,h:1.2},{x:.08,w:.07,h:.9}] },
+    { seed: 43, mean: .83, amp: .07, rough: .58, top: '#332f55', bot: '#7d6a88', peaks: [{x:.88,w:.07,h:1}] },
+    { seed: 59, mean: .91, amp: .06, rough: .6,  top: '#262642', bot: '#6c6283', peaks: [{x:.4,w:.09,h:.8}] },
+  ];
+  const hero = document.querySelector('.hero');
+  function drawRidges() {
+    const W = hero.clientWidth, H = hero.clientHeight;
+    document.querySelectorAll('[data-ridge]').forEach(svg => {
+      const cfg = RIDGES[+svg.dataset.ridge];
+      const line = ridgeLine(9, cfg.rough, rng(cfg.seed), cfg.peaks);
+      const ampScale = W < 700 ? .75 : 1;
+      let d = `M0 ${H * 1.4}`;
+      for (let i = 0; i < line.length; i++) {
+        const x = (i / (line.length - 1)) * W;
+        const y = H * (cfg.mean - cfg.amp * ampScale * line[i]);
+        d += `L${x.toFixed(1)} ${y.toFixed(1)}`;
+      }
+      d += `L${W} ${H * 1.4}Z`;
+      const id = 'g' + svg.dataset.ridge;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg.setAttribute('preserveAspectRatio', 'none');
+      svg.innerHTML = `<defs><linearGradient id="${id}" x1="0" y1="${H * (cfg.mean - cfg.amp)}" x2="0" y2="${H * (cfg.mean + cfg.amp * 1.6)}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${cfg.top}"/><stop offset="1" stop-color="${cfg.bot}"/></linearGradient></defs><path d="${d}" fill="url(#${id})"/>`;
+    });
+    // stars
+    const r = rng(3), s = [];
+    for (let i = 0; i < 140; i++) {
+      const x = r() * W, y = Math.pow(r(), 1.6) * H * .5, a = (.25 + r() * .75) * (1 - y / (H * .5));
+      s.push(`${x.toFixed(0)}px ${y.toFixed(0)}px 0 ${r() < .08 ? .6 : 0}px rgba(255,255,255,${a.toFixed(2)})`);
+    }
+    document.getElementById('stars').style.boxShadow = s.join(',');
+  }
+
+  // ── SUMMIT RIDGE (bottom section)
+  function drawSummitRidge() {
+    const svg = document.getElementById('summitRidge');
+    const W = svg.clientWidth, H = svg.clientHeight;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('preserveAspectRatio', 'none');
+    const narrow = W < 700;
+    const layers = [
+      { seed: 71, mean: .52, amp: .34, top: '#8a6a95', bot: '#b88497', peaks: [{x: narrow ? .62 : .7, w: .05, h: 2.2}] },
+      { seed: 97, mean: .68, amp: .2, top: '#5c4a7c', bot: '#7a5d86', peaks: [{x:.22,w:.07,h:1.3}] },
+      { seed: 83, mean: .84, amp: .13, top: '#2a2850', bot: '#0d1124', peaks: [{x:.45,w:.1,h:.8}] },
+    ];
+    svg.innerHTML = '<defs>' + layers.map((c, i) => `<linearGradient id="sg${i}" x1="0" y1="${H * (c.mean - c.amp)}" x2="0" y2="${H}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${c.top}"/><stop offset="1" stop-color="${c.bot}"/></linearGradient>`).join('') + '</defs>' +
+      layers.map((c, i) => {
+        const line = ridgeLine(8, .56, rng(c.seed), c.peaks);
+        let d = `M0 ${H + 2}`;
+        line.forEach((v, k) => d += `L${(k / (line.length - 1) * W).toFixed(1)} ${(H * (c.mean - c.amp * v)).toFixed(1)}`);
+        return `<path d="${d}L${W} ${H + 2}Z" fill="url(#sg${i})"/>`;
+      }).join('');
+  }
+
+  // ── TILEABLE VALUE NOISE + MARCHING SQUARES (topographic lines)
+  function makeNoise(period, seed) {
+    const r = rng(seed), g = new Float32Array(period * period);
+    for (let i = 0; i < g.length; i++) g[i] = r();
+    const at = (x, y) => g[(((y % period) + period) % period) * period + (((x % period) + period) % period)];
+    return (x, y) => {
+      const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+      const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+      const a = at(xi, yi), b = at(xi + 1, yi), c = at(xi, yi + 1), d = at(xi + 1, yi + 1);
+      return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+    };
+  }
+  function field(cols, rows, base, seed, tile) {
+    const oct = [0, 1, 2, 3].map(o => makeNoise(base << o, seed + o * 101));
+    const f = new Float32Array((cols + 1) * (rows + 1));
+    for (let j = 0; j <= rows; j++) for (let i = 0; i <= cols; i++) {
+      let v = 0, amp = 1, tot = 0;
+      for (let o = 0; o < 4; o++) {
+        const sx = (i / cols) * (base << o), sy = (j / rows) * (base << o) * (tile ? 1 : rows / cols);
+        v += oct[o](sx, sy) * amp; tot += amp; amp *= .5;
+      }
+      f[j * (cols + 1) + i] = v / tot;
+    }
+    return f;
+  }
+  function contours(ctx, f, cols, rows, cw, ch, levels, styleFor) {
+    const W1 = cols + 1;
+    for (let li = 0; li < levels.length; li++) {
+      const L = levels[li];
+      ctx.beginPath();
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+        const a = f[j * W1 + i], b = f[j * W1 + i + 1], c = f[(j + 1) * W1 + i + 1], d = f[(j + 1) * W1 + i];
+        const k = (a > L) << 3 | (b > L) << 2 | (c > L) << 1 | (d > L);
+        if (k === 0 || k === 15) continue;
+        const x = i * cw, y = j * ch;
+        const T = [x + cw * (L - a) / (b - a), y];
+        const R = [x + cw, y + ch * (L - b) / (c - b)];
+        const B = [x + cw * (L - d) / (c - d), y + ch];
+        const Lf = [x, y + ch * (L - a) / (d - a)];
+        const seg = (p, q) => { ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); };
+        switch (k) {
+          case 1: case 14: seg(Lf, B); break;
+          case 2: case 13: seg(B, R); break;
+          case 3: case 12: seg(Lf, R); break;
+          case 4: case 11: seg(T, R); break;
+          case 5: seg(Lf, T); seg(B, R); break;
+          case 6: case 9: seg(T, B); break;
+          case 7: case 8: seg(Lf, T); break;
+          case 10: seg(T, R); seg(Lf, B); break;
+        }
+      }
+      const s = styleFor(li);
+      ctx.strokeStyle = s.color; ctx.lineWidth = s.width; ctx.stroke();
+    }
+  }
+  function topoTile() {
+    const S = 1100, dpr = Math.min(devicePixelRatio || 1, 2), cols = 220, rows = 220;
+    const cv = document.createElement('canvas'); cv.width = cv.height = S * dpr;
+    const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+    const f = field(cols, rows, 4, 1234, true);
+    const levels = []; for (let l = .22; l < .8; l += .022) levels.push(l);
+    contours(ctx, f, cols, rows, S / cols, S / rows, levels, i => ({ color: i % 5 === 0 ? 'rgba(19,26,38,.09)' : 'rgba(19,26,38,.045)', width: i % 5 === 0 ? 1.1 : .8 }));
+    cv.toBlob(b => { document.getElementById('topo').style.backgroundImage = `url(${URL.createObjectURL(b)})`; });
+  }
+  function cardMaps() {
+    document.querySelectorAll('.card').forEach(card => {
+      const cv = card.querySelector('canvas'), dpr = Math.min(devicePixelRatio || 1, 2);
+      const w = cv.clientWidth, h = cv.clientHeight; if (!w) return;
+      cv.width = w * dpr; cv.height = h * dpr;
+      const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+      const cols = Math.round(w / 4), rows = Math.round(h / 4), seed = +card.dataset.seed;
+      const f = field(cols, rows, 3, seed, false);
+      // lift a single summit so each map reads as a peak
+      const r = rng(seed), px = .35 + r() * .3, py = .3 + r() * .4;
+      for (let j = 0; j <= rows; j++) for (let i = 0; i <= cols; i++) {
+        const dx = i / cols - px, dy = (j / rows - py) * (h / w);
+        f[j * (cols + 1) + i] = f[j * (cols + 1) + i] * .55 + .55 * Math.exp(-(dx * dx + dy * dy) / .05);
+      }
+      const levels = []; for (let l = .2; l < 1.05; l += .035) levels.push(l);
+      const hi = levels.length - 4;
+      contours(ctx, f, cols, rows, w / cols, h / rows, levels, i => i === hi
+        ? { color: '#ee8a55', width: 1.6 }
+        : { color: i % 4 === 0 ? 'rgba(19,26,38,.42)' : 'rgba(19,26,38,.2)', width: i % 4 === 0 ? 1 : .7 });
+      // summit marker
+      ctx.fillStyle = '#131a26';
+      ctx.beginPath(); ctx.moveTo(px * w, py * h - 6); ctx.lineTo(px * w + 5, py * h + 3); ctx.lineTo(px * w - 5, py * h + 3); ctx.closePath(); ctx.fill();
+    });
+  }
+
+  // ── ELEVATION PROFILE
+  function drawProfile() {
+    const svg = document.getElementById('profile');
+    const W = 1200, H = 380, base = 340;
+    const camps = [
+      { x: 120, alt: 1100, n: 'I' }, { x: 360, alt: 1520, n: 'II' }, { x: 600, alt: 1880, n: 'III' },
+      { x: 840, alt: 2210, n: 'IV' }, { x: 1080, alt: 2469, n: 'S' },
+    ];
+    const Y = alt => base - (alt - 800) / (2600 - 800) * 300;
+    const ctrl = [{ x: 0, alt: 960 }, ...camps, { x: 1200, alt: 2250 }];
+    const r = rng(8), pts = [];
+    for (let s = 0; s < ctrl.length - 1; s++) {
+      const p = ctrl[s], q = ctrl[s + 1], n = 32;
+      const seg = new Float32Array(n + 1);
+      let step = n, amp = 46;
+      while (step > 1) { const h = step >> 1; for (let i = h; i < n; i += step) seg[i] = (seg[i - h] + seg[i + h]) / 2 + (r() * 2 - 1) * amp; step = h; amp *= .55; }
+      for (let i = s ? 1 : 0; i <= n; i++) {
+        const t = i / n;
+        pts.push([p.x + (q.x - p.x) * t, Y(p.alt + (q.alt - p.alt) * t) + seg[i] * Math.sin(Math.PI * t)]);
+      }
+    }
+    const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+    const grid = [1000, 1500, 2000, 2500].map(a => `<line x1="0" x2="${W}" y1="${Y(a)}" y2="${Y(a)}"/><text class="lbl" x="${W}" y="${Y(a) - 6}" text-anchor="end">${fmt(a)} m</text>`).join('');
+    const campsSvg = camps.map(c => {
+      const y = Y(c.alt);
+      return `<line class="drop" x1="${c.x}" x2="${c.x}" y1="${y + 10}" y2="${base + 30}"/>
+        <circle class="camp ${c.n === 'S' ? 'summit' : ''}" cx="${c.x}" cy="${y}" r="${c.n === 'S' ? 7 : 6}"/>
+        ${c.n === 'S' ? `<path d="M${c.x} ${y - 8}V${y - 40}l18 7-18 7" fill="none" stroke="#131a26" stroke-width="1.6"/>` : ''}
+        <text class="n" x="${c.x}" y="${y - (c.n === 'S' ? 50 : 20)}" text-anchor="middle">${c.n === 'S' ? '' : c.n}</text>`;
+    }).join('');
+    svg.innerHTML = `<defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#131a26" stop-opacity=".12"/><stop offset="1" stop-color="#131a26" stop-opacity="0"/></linearGradient>
+      <mask id="trailMask"><path id="trailReveal" d="${line}" fill="none" stroke="#fff" stroke-width="10"/></mask></defs>
+      <g class="grid-y">${grid}</g>
+      <path class="area" d="${line}L${W} ${base + 30}L0 ${base + 30}Z"/>
+      <path class="ridge-line" d="${line}"/>
+      <path class="trail" d="${line}" mask="url(#trailMask)" transform="translate(0 -9)"/>
+      ${campsSvg}`;
+    const rev = document.getElementById('trailReveal');
+    const len = rev.getTotalLength();
+    rev.style.strokeDasharray = len; rev.style.strokeDashoffset = reduced ? 0 : len;
+    rev.style.transition = 'stroke-dashoffset 3.2s cubic-bezier(.45,.05,.2,1)';
+    rev.dataset.len = len;
+  }
+
+  // ── SCROLL: parallax + altimeter
+  const layers = [...document.querySelectorAll('[data-depth]')];
+  const alt = document.getElementById('alt'), altVal = document.getElementById('altVal'), mark = document.getElementById('mark'), gauge = document.getElementById('gauge');
+  const summit = document.getElementById('summit');
+  let ticking = false;
+  function onScroll() {
+    ticking = false;
+    const y = scrollY, H = hero.clientHeight;
+    if (!reduced && y < H * 1.2) for (const l of layers) l.style.transform = `translate3d(0,${(y * l.dataset.depth).toFixed(1)}px,0)`;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = Math.min(1, Math.max(0, y / max));
+    const altitude = 1100 * Math.min(1, y / (H * .9)) + (2469 - 1100) * Math.max(0, (y - H * .9) / (max - H * .9));
+    altVal.textContent = fmt(Math.min(2469, altitude)) + NNBSP + 'm';
+    mark.style.bottom = (Math.min(2469, altitude) / 2469 * 100) + '%';
+    alt.classList.toggle('on', y > H * .55 && y < max - 140);
+    alt.classList.toggle('dark', summit.getBoundingClientRect().top < innerHeight * .45);
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+
+  // gauge ticks
+  for (let i = 0; i <= 5; i++) { const t = document.createElement('span'); t.className = 'tick'; t.style.bottom = (i * 20) + '%'; gauge.appendChild(t); }
+
+  // ── REVEAL
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    if (e.target.id === 'profile') { const rv = document.getElementById('trailReveal'); if (rv) setTimeout(() => rv.style.strokeDashoffset = 0, 300); }
+    io.unobserve(e.target);
+  }), { threshold: .18, rootMargin: '0px 0px -6% 0px' });
+
+  function build() { drawRidges(); drawSummitRidge(); cardMaps(); onScroll(); }
+  drawProfile();
+  topoTile();
+  build();
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 150); });
+  document.fonts && document.fonts.ready.then(build);
+})();
+</script>
+</body>
+</html>
